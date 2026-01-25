@@ -26,6 +26,9 @@ It connects to a backend **web service (API)** to retrieve and store data, ensur
 This app communicates with a backend web service using HTTP requests.  
 The table below documents the available API routes used by the mobile application.
 
+Web Service Primary URL: 
+
+Web Service Repository URL : https://github.com/AY2025-S2-C346/c346-003-ca2mobileapp-c346-003_team2_mobileapp.git
 ### API Routes Documentation
 
 | Route | HTTP Method | Description | Request Body / Parameters |
