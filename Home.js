@@ -1,5 +1,5 @@
 import React,{useState,useEffect} from "react"
-import { View,Text,Image,TouchableOpacity,FlatList,StatusBar,TextInput } from "react-native"
+import { View,Text,Image,TouchableOpacity,FlatList,StatusBar,TextInput, Button } from "react-native"
 
 let originalData = []
 
@@ -8,14 +8,19 @@ export default function Home({navigation}){
     const url = 'https://c346-ca2-web.onrender.com/allactivities'
     const [data,setData] = useState([])
 
-    useEffect(()=>{
-        fetch(url).then((response)=>{
-            return response.json()
-        }).then((myJson)=>{
-            setData(myJson)
-            originalData = myJson
-        })
-    },[])
+    // Arshadha
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            fetch(url).then((response)=>{
+                return response.json()
+            }).then((myJson)=>{
+                setData(myJson)
+                originalData = myJson
+            })
+        });
+
+        return unsubscribe;
+    }, [navigation]);
 
     const renderItem=({item,index})=>{
         return (
@@ -49,10 +54,13 @@ export default function Home({navigation}){
             </View>
         )
     }    
+
     return (
         <>
             <View style={{flex:1,paddingTop:50}}>
                 <StatusBar translucent={false} />
+                {/* Arshadha */}
+                <Button title="Add Activity" onPress={() => navigation.navigate("Add")} /> 
                 <TextInput onChangeText={text=>filterItem(text)} style={{borderWidth:1,margin:10}} />
                 <TableHeader />
                 <FlatList data={data} renderItem={renderItem} />
