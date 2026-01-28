@@ -8,13 +8,12 @@ export default function Add({ navigation }) {
     const [points, setPoints] = useState('');
 
     const handleAdd = () => {
-        // Arshadha: Basic validation
+     
         if (!activityName || !keyPillar || !points) {
             Alert.alert("Error", "Please fill in all fields");
             return;
         }
 
-        // Arshadha: POST request to add activity
         fetch('https://c346-ca2-web.onrender.com/addactivity', {
             method: 'POST',
             headers: {
@@ -65,3 +64,4 @@ export default function Add({ navigation }) {
         </View>
     );
 }
+
