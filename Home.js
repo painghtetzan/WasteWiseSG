@@ -18,6 +18,7 @@ export default function Home({navigation}){
                 setData(myJson)
                 originalData = myJson
             })
+            // Ka Seng
             calculateTotalPoints()
         });
 
@@ -51,6 +52,7 @@ export default function Home({navigation}){
             setData(originalData);
         }}
 
+    // Ka Seng
     const calculateTotalPoints = () => {
         fetch('https://c346-ca2-web.onrender.com/allpoints').then((response)=>{
             return response.json()
@@ -80,6 +82,7 @@ export default function Home({navigation}){
                 {/* Arshadha */}
                 <Button title="Add Activity" onPress={() => navigation.navigate("Add")} /> 
                 <TextInput onChangeText={text=>filterItem(text)} style={{borderWidth:1,margin:10}} />
+                {/*Ka Seng*/}
                 <Text style={{ margin: 10, fontWeight: "bold" }}>
                     Total Points: {totalPoints}
                 </Text>
