@@ -7,6 +7,7 @@ export default function Home({navigation}){
 
     const url = 'https://c346-ca2-web.onrender.com/allactivities'
     const [data,setData] = useState([])
+    const [totalPoints, setTotalPoints] = useState(0)
 
     // Arshadha
     useEffect(() => {
@@ -17,6 +18,7 @@ export default function Home({navigation}){
                 setData(myJson)
                 originalData = myJson
             })
+            calculateTotalPoints()
         });
 
         return unsubscribe;
@@ -35,21 +37,32 @@ export default function Home({navigation}){
     }
 
     const filterItem=(text)=>{
-         if(text!='') {
-      let myFilteredData = originalData.filter((item) => 
-        
-        item.activity_name.toLowerCase().includes(text.toLowerCase()));
-        setData(myFilteredData);
-        }
-        else {
-        setData(originalData);
+        if(text!='') {
+            let myFilteredData = originalData.filter((item) =>
+
+            item.activity_name.toLowerCase().includes(text.toLowerCase()));
+            setData(myFilteredData);
+        } else {
+            setData(originalData);
         }}
+
+    const calculateTotalPoints = () => {
+        fetch('https://c346-ca2-web.onrender.com/allpoints').then((response)=>{
+            return response.json()
+        }).then((myJson)=>{
+            const total = myJson.reduce(
+                (sum, item) => sum + Number(item.points),
+                0
+            )
+            setTotalPoints(total)
+        })
+    }
 
     const TableHeader=()=>{
         return (
             <View style={{paddingTop:5,display:"flex",flexDirection:"row"}}>
                     <View style={{width:'33%',borderWidth:1}}><Text>Activity Name</Text></View>
-                    <View style={{width:'33%',borderWidth:1}}><Text>Key Piller</Text></View>
+                    <View style={{width:'33%',borderWidth:1}}><Text>Key Pillar</Text></View>
                     <View style={{width:'33%',borderWidth:1}}><Text>Points</Text></View>
             </View>
         )
@@ -62,6 +75,9 @@ export default function Home({navigation}){
                 {/* Arshadha */}
                 <Button title="Add Activity" onPress={() => navigation.navigate("Add")} /> 
                 <TextInput onChangeText={text=>filterItem(text)} style={{borderWidth:1,margin:10}} />
+                <Text style={{ margin: 10, fontWeight: "bold" }}>
+                    Total Points: {totalPoints}
+                </Text>
                 <TableHeader />
                 <FlatList data={data} renderItem={renderItem} />
             </View>
