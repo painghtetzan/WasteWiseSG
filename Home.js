@@ -26,8 +26,13 @@ export default function Home({navigation}){
 
     const renderItem=({item,index})=>{
         return (
-            <TouchableOpacity>
-            <View style={{display:"flex",flexDirection:"row"}}>
+            // Miguel
+            <TouchableOpacity onPress={
+                ()=>{
+                    navigation.navigate("Edit",{id:item.id,name:item.activity_name,pillar:item.key_pillar,pts:item.points})
+                }
+            }>
+                <View style={{display:"flex",flexDirection:"row"}}>
                     <View style={{width:'33%',borderWidth:1}}><Text>{item.activity_name}</Text></View>
                     <View style={{width:'33%',borderWidth:1}}><Text>{item.key_pillar}</Text></View>
                     <View style={{width:'33%',borderWidth:1}}><Text>{item.points}</Text></View>
