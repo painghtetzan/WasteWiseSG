@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, Alert } from 'react-native';
+import { View, Text, TextInput, Button, Alert, ActivityIndicator } from 'react-native';
 
 // Arshadha
 export default function Add({ navigation }) {
     const [activityName, setActivityName] = useState('');
     const [keyPillar, setKeyPillar] = useState('');
     const [points, setPoints] = useState('');
+    const [loading, setLoading] = useState(false); // Arshadha: Prevent multiple clicks
 
     const handleAdd = () => {
         // Arshadha: Basic validation
@@ -13,6 +14,8 @@ export default function Add({ navigation }) {
             Alert.alert("Error", "Please fill in all fields");
             return;
         }
+
+        setLoading(true); // Arshadha: Start loading
 
         // Arshadha: POST request to add activity
         fetch('https://c346-ca2-web.onrender.com/addactivity', {
@@ -28,10 +31,16 @@ export default function Add({ navigation }) {
         })
         .then((response) => response.json())
         .then((json) => {
-            Alert.alert("Success", "Activity added successfully");
-            navigation.goBack();
+            setLoading(false);
+            // Arshadha: Navigate back ONLY after user clicks OK
+            Alert.alert(
+                "Success", 
+                "Activity added successfully",
+                [{ text: "OK", onPress: () => navigation.navigate("Home") }]
+            );
         })
         .catch((error) => {
+            setLoading(false);
             console.error(error);
             Alert.alert("Error", "Failed to add activity");
         });
@@ -44,6 +53,7 @@ export default function Add({ navigation }) {
                 style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
                 value={activityName}
                 onChangeText={setActivityName}
+                editable={!loading} // Arshadha: Disable while loading
             />
 
             <Text>Key Pillar:</Text>
@@ -51,6 +61,7 @@ export default function Add({ navigation }) {
                 style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
                 value={keyPillar}
                 onChangeText={setKeyPillar}
+                editable={!loading}
             />
 
             <Text>Points:</Text>
@@ -59,9 +70,14 @@ export default function Add({ navigation }) {
                 value={points}
                 onChangeText={setPoints}
                 keyboardType="numeric"
+                editable={!loading}
             />
 
-            <Button title="Add Activity" onPress={handleAdd} />
+            {loading ? (
+                <ActivityIndicator size="large" color="#0000ff" />
+            ) : (
+                <Button title="Add Activity" onPress={handleAdd} />
+            )}
         </View>
     );
 }
