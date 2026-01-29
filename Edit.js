@@ -4,7 +4,7 @@ import {View, Text, TextInput, Button, Alert, ToastAndroid} from 'react-native';
 // Miguel
 export default function Edit({ navigation, route }) {
     const [activityName, setActivityName] = useState(route.params.name);
-    const [keyPillar, setKeyPillar] = useState(route.params.pillar);
+    const [category, setCategory] = useState(route.params.category);
     const [points, setPoints] = useState(route.params.pts);
 
     return (
@@ -16,11 +16,11 @@ export default function Edit({ navigation, route }) {
                 onChangeText={setActivityName}
             />
 
-            <Text>Key Pillar:</Text>
+            <Text>Category:</Text>
             <TextInput
                 style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
-                value={keyPillar}
-                onChangeText={setKeyPillar}
+                value={category}
+                onChangeText={setCategory}
             />
 
             <Text>Points:</Text>
@@ -32,7 +32,7 @@ export default function Edit({ navigation, route }) {
             />
             <Button title='Update'
                     onPress={()=>{
-                        if (!activityName || !keyPillar || !points) {
+                        if (!activityName || !category || !points) {
                             Alert.alert("Error", "Please fill in all fields");
                             return;
                         }
@@ -44,7 +44,7 @@ export default function Edit({ navigation, route }) {
                             },
                             body: JSON.stringify({
                                 activity_name: activityName,
-                                key_pillar: keyPillar,
+                                category: category,
                                 points: points
                             }),
                         })

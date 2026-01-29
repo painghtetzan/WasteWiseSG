@@ -4,12 +4,12 @@ import { View, Text, TextInput, Button, Alert } from 'react-native';
 // Arshadha
 export default function Add({ navigation }) {
     const [activityName, setActivityName] = useState('');
-    const [keyPillar, setKeyPillar] = useState('');
+    const [category, setCategory] = useState('');
     const [points, setPoints] = useState('');
 
     const handleAdd = () => {
      
-        if (!activityName || !keyPillar || !points) {
+        if (!activityName || !category || !points) {
             Alert.alert("Error", "Please fill in all fields");
             return;
         }
@@ -21,7 +21,7 @@ export default function Add({ navigation }) {
             },
             body: JSON.stringify({
                 activity_name: activityName,
-                key_pillar: keyPillar,
+                category: category,
                 points: points
             }),
         })
@@ -45,11 +45,11 @@ export default function Add({ navigation }) {
                 onChangeText={setActivityName}
             />
 
-            <Text>Key Pillar:</Text>
+            <Text>Category:</Text>
             <TextInput 
                 style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
-                value={keyPillar}
-                onChangeText={setKeyPillar}
+                value={category}
+                onChangeText={setCategory}
             />
 
             <Text>Points:</Text>

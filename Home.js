@@ -30,12 +30,12 @@ export default function Home({navigation}){
             // Miguel
             <TouchableOpacity onPress={
                 ()=>{
-                    navigation.navigate("Edit",{id:item.id,name:item.activity_name,pillar:item.key_pillar,pts:item.points})
+                    navigation.navigate("Edit",{id:item.id,name:item.activity_name,category:item.category,pts:item.points})
                 }
             }>
                 <View style={{display:"flex",flexDirection:"row"}}>
                     <View style={{width:'33%',borderWidth:1}}><Text>{item.activity_name}</Text></View>
-                    <View style={{width:'33%',borderWidth:1}}><Text>{item.key_pillar}</Text></View>
+                    <View style={{width:'33%',borderWidth:1}}><Text>{item.category}</Text></View>
                     <View style={{width:'33%',borderWidth:1}}><Text>{item.points}</Text></View>
                 </View>
             </TouchableOpacity>
@@ -69,7 +69,7 @@ export default function Home({navigation}){
         return (
             <View style={{paddingTop:5,display:"flex",flexDirection:"row"}}>
                     <View style={{width:'33%',borderWidth:1}}><Text>Activity Name</Text></View>
-                    <View style={{width:'33%',borderWidth:1}}><Text>Key Pillar</Text></View>
+                    <View style={{width:'33%',borderWidth:1}}><Text>Category</Text></View>
                     <View style={{width:'33%',borderWidth:1}}><Text>Points</Text></View>
             </View>
         )
