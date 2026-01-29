@@ -1,39 +1,40 @@
 import React, { useState } from 'react';
 import {View, Text, TextInput, Button, Alert, ToastAndroid} from 'react-native';
+import {Picker} from "@react-native-picker/picker";
 
 // Miguel
 export default function Edit({ navigation, route }) {
-    const [activityName, setActivityName] = useState(route.params.name);
-    const [category, setCategory] = useState(route.params.category);
-    const [points, setPoints] = useState(route.params.pts);
+    const [activity, setActivity] = useState(route.params.name);
+    const [category, setCategory] = useState("TEMP");
+    const [pts, setPoints] = useState(0);
 
     return (
         <View style={{ padding: 20, paddingTop: 50 }}>
             <Text>Activity Name:</Text>
             <TextInput
                 style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
-                value={activityName}
-                onChangeText={setActivityName}
+                value={activity}
+                onChangeText={(text)=>setActivity(text)}
             />
 
             <Text>Category:</Text>
-            <TextInput
-                style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
-                value={category}
-                onChangeText={setCategory}
-            />
+            <Picker style={{ borderWidth: 1, marginBottom: 10, padding: 5 }} onValueChange={
+                (value)=> {setCategory(value)
+                if (category === "TEMP") {
+                    setPoints(50)
+                } else if (category === "TEMP2") {
+                    setPoints(45)
+                }
+            }} >
+                <Picker.Item label="temp" value="temp" />
+            </Picker>
 
             <Text>Points:</Text>
-            <TextInput
-                style={{ borderWidth: 1, marginBottom: 20, padding: 5 }}
-                value={points}
-                onChangeText={setPoints}
-                keyboardType="numeric"
-            />
+            <Text>{pts}</Text>
             <Button title='Update'
                     onPress={()=>{
-                        if (!activityName || !category || !points) {
-                            Alert.alert("Error", "Please fill in all fields");
+                        if (!activity) {
+                            Alert.alert("Error", `Activity field is empty.`);
                             return;
                         }
 
@@ -43,19 +44,19 @@ export default function Edit({ navigation, route }) {
                                 'Content-Type': 'application/json',
                             },
                             body: JSON.stringify({
-                                activity_name: activityName,
+                                activity_name: activity,
                                 category: category,
-                                points: points
+                                points: pts
                             }),
                         })
                             .then((response) => response.json())
                             .then((json) => {
-                                Alert.alert("Success", `${activityName} updated successfully`);
+                                Alert.alert("Success", `${activity} updated successfully`);
                                 navigation.navigate("Home");
                             })
                             .catch((error) => {
                                 console.error(error);
-                                Alert.alert("Error", `Failed to update ${activityName}`);
+                                Alert.alert("Error", `Failed to update ${activity}`);
                             });
                         }
                     }
@@ -63,7 +64,7 @@ export default function Edit({ navigation, route }) {
             <Text> </Text>
             <Button title='Delete'
                     onPress={()=> {
-                        Alert.alert(`Are you sure you want to delete "${activityName}"?`, '', [
+                        Alert.alert(`Are you sure you want to delete "${activity}"?`, '', [
                             {
                                 text: 'Yes', onPress: () => {
                                     fetch(`https://c346-ca2-web.onrender.com/deleteactivity/${route.params.id}`,
