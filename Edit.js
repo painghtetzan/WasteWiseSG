@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {View, Text, TextInput, Button, Alert, ToastAndroid} from 'react-native';
 
 // Miguel
-export default function Add({ navigation, route }) {
+export default function Edit({ navigation, route }) {
     const [activityName, setActivityName] = useState(route.params.name);
     const [keyPillar, setKeyPillar] = useState(route.params.pillar);
     const [points, setPoints] = useState(route.params.pts);

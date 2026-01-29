@@ -58,7 +58,7 @@ export default function Home({navigation}){
             return response.json()
         }).then((myJson)=>{
             const total = myJson.reduce(
-                (sum, item) => sum + Number(item.points),
+                (sum, item) => sum + item.points,
                 0
             )
             setTotalPoints(total)
