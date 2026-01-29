@@ -1,67 +1,118 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, Alert } from 'react-native';
+import { 
+  View, 
+  Text, 
+  TextInput, 
+  TouchableOpacity, 
+  ScrollView, 
+  SafeAreaView, 
+  Alert 
+} from 'react-native';
+import { ArrowLeft } from 'lucide-react-native';
+import { CATEGORY_POINTS } from './components/TierSystem';
+import { styles } from './styles'; // Using your centralized styles
 
-// Arshadha
-export default function Add({ navigation }) {
-    const [activityName, setActivityName] = useState('');
-    const [keyPillar, setKeyPillar] = useState('');
-    const [points, setPoints] = useState('');
+const categories = ['Plastic', 'Paper', 'Food Waste', 'E-Waste', 'Reuse', 'Repair'];
 
-    const handleAdd = () => {
-     
-        if (!activityName || !keyPillar || !points) {
-            Alert.alert("Error", "Please fill in all fields");
-            return;
-        }
+const categoryEmojis = {
+  'Plastic': '🥤',
+  'Paper': '📄',
+  'Food Waste': '🍎',
+  'E-Waste': '📱',
+  'Reuse': '♻️',
+  'Repair': '🔧',
+};
 
-        fetch('https://c346-ca2-web.onrender.com/addactivity', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                activity_name: activityName,
-                key_pillar: keyPillar,
-                points: points
-            }),
-        })
-        .then((response) => response.json())
-        .then((json) => {
-            Alert.alert("Success", "Activity added successfully");
-            navigation.goBack();
-        })
-        .catch((error) => {
-            console.error(error);
-            Alert.alert("Error", "Failed to add activity");
-        });
-    };
+export default function AddActivityScreen({ onSave, onBack }) {
+  const [name, setName] = useState('');
+  const [category, setCategory] = useState('Plastic');
+  const [notes, setNotes] = useState('');
 
-    return (
-        <View style={{ padding: 20, paddingTop: 50 }}>
-            <Text>Activity Name:</Text>
-            <TextInput 
-                style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
-                value={activityName}
-                onChangeText={setActivityName}
-            />
+  const onBack=()=>{
+        navigation.navigate('/Home')
+                    }   
 
-            <Text>Key Pillar:</Text>
-            <TextInput 
-                style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
-                value={keyPillar}
-                onChangeText={setKeyPillar}
-            />
+  const handleSubmit = () => {
+    if (!name.trim()) {
+      Alert.alert('Validation Error', 'Please enter an activity name');
+      return;
+    }
 
-            <Text>Points:</Text>
-            <TextInput 
-                style={{ borderWidth: 1, marginBottom: 20, padding: 5 }}
-                value={points}
-                onChangeText={setPoints}
-                keyboardType="numeric"
-            />
+    onSave({
+      name: name.trim(),
+      category,
+      date: new Date().toISOString().split('T')[0],
+      notes: notes.trim() || undefined,
+    }, category);
+  };
 
-            <Button title="Add Activity" onPress={handleAdd} />
+  return (
+    <SafeAreaView style={styles.addContainer}>
+      {/* Header */}
+      <View style={styles.addHeader}>
+        <TouchableOpacity onPress={onBack} style={styles.addBackBtn}>
+          <ArrowLeft size={24} color="#2d6a4f" />
+        </TouchableOpacity>
+        <Text style={styles.addTitleText}>Add Activity</Text>
+      </View>
+
+      <ScrollView contentContainerStyle={styles.addScrollContent}>
+        <View style={styles.addFormGroup}>
+          <Text style={styles.addFormLabel}>Activity Name</Text>
+          <TextInput
+            style={styles.addFormInput}
+            value={name}
+            onChangeText={setName}
+            placeholder="e.g., Brought reusable bag"
+            placeholderTextColor="#9ca3af"
+          />
         </View>
-    );
-}
 
+        <View style={styles.addFormGroup}>
+          <Text style={styles.addFormLabel}>Category</Text>
+          <View style={styles.addCategoryGrid}>
+            {categories.map((cat) => (
+              <TouchableOpacity
+                key={cat}
+                style={[
+                  styles.addCategoryOption,
+                  category === cat && styles.addCategoryOptionSelected
+                ]}
+                onPress={() => setCategory(cat)}
+              >
+                <Text style={styles.addCategoryEmoji}>{categoryEmojis[cat]}</Text>
+                <Text style={[
+                  styles.addCategoryName,
+                  category === cat && styles.addCategoryNameSelected
+                ]}>{cat}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+          
+          <View style={styles.addPointsInfo}>
+            <Text style={styles.addPointsInfoLabel}>Points for this category:</Text>
+            <Text style={styles.addPointsInfoValue}>+{CATEGORY_POINTS[category]}</Text>
+          </View>
+        </View>
+
+        <View style={styles.addFormGroup}>
+          <Text style={styles.addFormLabel}>Notes (Optional)</Text>
+          <TextInput
+            style={[styles.addFormInput, styles.addFormTextarea]}
+            value={notes}
+            onChangeText={setNotes}
+            placeholder="Add any details..."
+            placeholderTextColor="#9ca3af"
+            multiline={true}
+            numberOfLines={4}
+            textAlignVertical="top"
+          />
+        </View>
+
+        <TouchableOpacity style={styles.addSaveButton} onPress={handleSubmit}>
+          <Text style={styles.addSaveButtonText}>Save Activity</Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
