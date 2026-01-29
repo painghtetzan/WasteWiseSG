@@ -3,7 +3,7 @@ import {View, Text, TextInput, Button, Alert, ToastAndroid} from 'react-native';
 import {Picker} from "@react-native-picker/picker";
 
 // Miguel
-export default function Add({ navigation, route }) {
+export default function Edit({ navigation, route }) {
     const [activity, setActivity] = useState(route.params.name);
     const [category, setCategory] = useState("TEMP");
     const [pts, setPoints] = useState(0);
@@ -51,12 +51,12 @@ export default function Add({ navigation, route }) {
                         })
                             .then((response) => response.json())
                             .then((json) => {
-                                Alert.alert("Success", `${activityName} updated successfully`);
+                                Alert.alert("Success", `${activity} updated successfully`);
                                 navigation.navigate("Home");
                             })
                             .catch((error) => {
                                 console.error(error);
-                                Alert.alert("Error", `Failed to update ${activityName}`);
+                                Alert.alert("Error", `Failed to update ${activity}`);
                             });
                         }
                     }
@@ -64,7 +64,7 @@ export default function Add({ navigation, route }) {
             <Text> </Text>
             <Button title='Delete'
                     onPress={()=> {
-                        Alert.alert(`Are you sure you want to delete "${activityName}"?`, '', [
+                        Alert.alert(`Are you sure you want to delete "${activity}"?`, '', [
                             {
                                 text: 'Yes', onPress: () => {
                                     fetch(`https://c346-ca2-web.onrender.com/deleteactivity/${route.params.id}`,
