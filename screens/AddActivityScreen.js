@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Button, Alert, ActivityIndicator } from 'react-native';
 
 // Arshadha
-export default function Add({ navigation }) {
+export default function AddActivityScreen({ navigation }) {
     const [activityName, setActivityName] = useState('');
     const [keyPillar, setKeyPillar] = useState('');
     const [points, setPoints] = useState('');
@@ -34,7 +34,7 @@ export default function Add({ navigation }) {
             setLoading(false);
             // Arshadha: Navigate back ONLY after user clicks OK
             Alert.alert(
-                "Success", 
+                "Success",
                 "Activity added successfully",
                 [{ text: "OK", onPress: () => navigation.navigate("Home") }]
             );
@@ -49,7 +49,7 @@ export default function Add({ navigation }) {
     return (
         <View style={{ padding: 20, paddingTop: 50 }}>
             <Text>Activity Name:</Text>
-            <TextInput 
+            <TextInput
                 style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
                 value={activityName}
                 onChangeText={setActivityName}
@@ -57,7 +57,7 @@ export default function Add({ navigation }) {
             />
 
             <Text>Key Pillar:</Text>
-            <TextInput 
+            <TextInput
                 style={{ borderWidth: 1, marginBottom: 10, padding: 5 }}
                 value={keyPillar}
                 onChangeText={setKeyPillar}
@@ -65,7 +65,7 @@ export default function Add({ navigation }) {
             />
 
             <Text>Points:</Text>
-            <TextInput 
+            <TextInput
                 style={{ borderWidth: 1, marginBottom: 20, padding: 5 }}
                 value={points}
                 onChangeText={setPoints}
