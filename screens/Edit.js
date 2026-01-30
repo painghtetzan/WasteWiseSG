@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+// arshadha - Added ToastAndroid import for delete functionality feedback
 import { 
   View, 
   Text, 
@@ -6,7 +7,8 @@ import {
   TouchableOpacity, 
   ScrollView, 
   SafeAreaView, 
-  Alert 
+  Alert,
+  ToastAndroid 
 } from 'react-native';
 import { ArrowLeft, Trash2 } from 'lucide-react-native';
 import { CATEGORY_POINTS } from '../components/TierSystem';
@@ -19,34 +21,80 @@ const categoryEmojis = {
   'E-Waste': '📱', 'Reuse': '♻️', 'Repair': '🔧',
 };
 
-export default function EditActivityScreen({ activity, onUpdate, onDelete,navigation }) {
+// arshadha - Refactored Edit screen to use route parameters and direct API calls
+export default function EditActivityScreen({ route, navigation }) {
+  const { activity } = route.params;
   const [name, setName] = useState(activity.name);
   const [category, setCategory] = useState(activity.category);
   const [notes, setNotes] = useState(activity.notes || '');
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!name.trim()) {
       Alert.alert('Error', 'Please enter an activity name');
       return;
     }
 
-    onUpdate({
-      ...activity,
-      name: name.trim(),
-      category,
-      notes: notes.trim() || undefined,
-    });
+    // arshadha - Added direct API call for update functionality
+    try {
+      const response = await fetch(`https://c346-ca2-web.onrender.com/updateactivity/${activity.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          category,
+          notes: notes.trim() || undefined,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const result = await response.json();
+      ToastAndroid.show(result.message || 'Activity updated successfully', ToastAndroid.SHORT);
+      navigation.goBack();
+    } catch (error) {
+      console.error('Update error:', error);
+      Alert.alert('Error', 'Could not update activity');
+    }
   };
-  const onBack=()=>{
-    navigation.onBack()
+
+  const onBack = () => {
+    // arshadha - Fixed navigation from onBack() to goBack()
+    navigation.goBack();
   }
+
   const handleDelete = () => {
     Alert.alert(
       'Delete Activity',
       'Are you sure you want to delete this activity?',
       [
         { text: 'Cancel', style: 'cancel' },
-        { text: 'Delete', style: 'destructive', onPress: () => onDelete(activity.id) },
+        { 
+          text: 'Delete', 
+          style: 'destructive', 
+          // arshadha - Added direct API call for delete functionality
+          onPress: async () => {
+            try {
+              const response = await fetch(`https://c346-ca2-web.onrender.com/deleteactivity/${activity.id}`, {
+                method: 'DELETE',
+              });
+
+              if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+              }
+
+              const result = await response.json();
+              ToastAndroid.show(result.message || 'Activity deleted successfully', ToastAndroid.SHORT);
+              navigation.goBack();
+            } catch (error) {
+              console.error('Delete error:', error);
+              Alert.alert('Error', 'Could not delete activity');
+            }
+          }
+        },
       ]
     );
   };

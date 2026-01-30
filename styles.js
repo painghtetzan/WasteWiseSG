@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 
+// arshadha - Added headerButtons style for button layout
 export const styles = StyleSheet.create({
 
   header: {
@@ -112,6 +113,11 @@ export const styles = StyleSheet.create({
     color: '#2d6a4f',
     textAlign: 'center',
     fontWeight: '600',
+  },
+
+  headerButtons: {
+    flexDirection: 'row',
+    gap: 8,
   },
 
   searchContainer: {

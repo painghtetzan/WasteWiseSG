@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+// arshadha - Added TextInput import for functional search bar
+import { View, Text, TouchableOpacity, TextInput } from 'react-native';
 import { styles } from '../styles';
 
-
-import { MaterialIcons } from '@expo/vector-icons';
+// arshadha - Replaced MaterialIcons with lucide-react-native icons
+import { Search, TrendingUp, Plus } from 'lucide-react-native';
 
 export default function Header({
   totalPoints,
@@ -11,6 +12,7 @@ export default function Header({
   nextTier,
   progress,
   onInsightsClick,
+  // arshadha - Removed onAddClick prop since Add button moved to Home screen
   searchQuery,
   setSearchQuery,
 }) {
@@ -20,8 +22,9 @@ export default function Header({
       <View style={styles.headerTop}>
         <Text style={styles.headerTitle}>WasteWise SG</Text>
 
+        {/* arshadha - Removed Add button, moved to Home screen bottom */}
         <TouchableOpacity onPress={onInsightsClick} style={styles.iconButton}>
-          <MaterialIcons name="trending-up" size={20} color="#2d6a4f" />
+          <TrendingUp size={20} color="#2d6a4f" />
         </TouchableOpacity>
       </View>
 
@@ -67,19 +70,20 @@ export default function Header({
       </View>
 
       {/* Search */}
+      {/* arshadha - Converted Text to TextInput for functional search */}
       <View style={styles.searchContainer}>
-        <MaterialIcons
-          name="search"
+        <Search
           size={16}
           color="#9ca3af"
           style={styles.searchIcon}
         />
-        <Text
+        <TextInput
           style={styles.searchInput}
-          onPress={() => {}}
-        >
-          {searchQuery || 'Search activities...'}
-        </Text>
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+          placeholder="Search activities..."
+          placeholderTextColor="#9ca3af"
+        />
       </View>
     </View>
   );
