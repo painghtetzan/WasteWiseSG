@@ -1,7 +1,6 @@
-# App Name
+# WasteWise
 
-A brief description of the mobile application and its purpose.  
-(Example: This app allows users to manage tasks and sync data with a backend web service.)
+WasteWise allows users to connect to a backend web service to track their efforts towards making the Earth a better place, along with including "Milestones" to provide a sense of achievement for the user & progression, further incentivising their actions and encouraging them to keep making the world a better place.
 
 ---
 
@@ -9,6 +8,7 @@ A brief description of the mobile application and its purpose.
 
 This mobile application is developed as part of a team project.  
 It connects to a backend **web service (API)** to retrieve and store data, ensuring that information persists across sessions and devices.
+It tracks the user's activities and allocates points for them, 
 
 ---
 
@@ -33,11 +33,11 @@ Web Service Repository URL : https://github.com/AY2025-S2-C346/c346-003-ca2mobil
 
 | Route | HTTP Method | Description | Request Body / Parameters |
 |------|------------|-------------|----------------------------|
-| `/users/login` | POST | Authenticates a user | JSON (email, password) |
-| `/users/register` | POST | Registers a new user | JSON (name, email, password) |
-| `/items` | GET | Retrieves all items | None |
-| `/items/:id` | PUT | Updates an existing item | URL param + JSON body |
-| `/items/:id` | DELETE | Deletes an item | URL param |
+| `/addactivity/:id` | POST | Adds an item | None |
+| `/allactivities` | GET | Retrieves all items | None |
+| `/allpoints` | GET | Retrieves all items | None |
+| `/updateactivity/:id` | PUT | Updates an existing item | URL param + JSON body |
+| `/deleteactivity/:id` | DELETE | Deletes an item | URL param |
 
 ---
 
@@ -72,5 +72,6 @@ As this is a team project, each member’s role and contributions are documented
 | Student A | Frontend Developer | UI design, layout, screen navigation |
 | Student B | Backend Developer | API routes, database integration |
 | Student C | Project Manager | Planning, coordination, documentation |
+| Student D | Project Manager | Planning, coordination, documentation |
 
 ---
