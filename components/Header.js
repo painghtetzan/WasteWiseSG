@@ -1,9 +1,6 @@
 import React from 'react';
-// arshadha - Added TextInput import for functional search bar
 import { View, Text, TouchableOpacity, TextInput } from 'react-native';
 import { styles } from '../styles';
-
-// arshadha - Replaced MaterialIcons with lucide-react-native icons
 import { Search, TrendingUp, Plus } from 'lucide-react-native';
 
 export default function Header({
@@ -12,7 +9,6 @@ export default function Header({
   nextTier,
   progress,
   onInsightsClick,
-  // arshadha - Removed onAddClick prop since Add button moved to Home screen
   searchQuery,
   setSearchQuery,
 }) {
@@ -70,7 +66,6 @@ export default function Header({
       </View>
 
       {/* Search */}
-      {/* arshadha - Converted Text to TextInput for functional search */}
       <View style={styles.searchContainer}>
         <Search
           size={16}
