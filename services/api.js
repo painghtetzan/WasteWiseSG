@@ -1,4 +1,4 @@
-const API_URL = process.env.REACT_APP_API_URL || "";
+const API_URL = "https://c346-ca2-web.onrender.com"
 
 export async function getActivities() {
     const res = await fetch(`${API_URL}/allactivities`);
