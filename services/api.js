@@ -27,3 +27,9 @@ export function deleteActivity(id) {
         method: "DELETE",
     });
 }
+
+export async function allPoints() {
+    const res = await fetch(`${API_URL}/allpoints`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+}
