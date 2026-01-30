@@ -1,6 +1,6 @@
 import React,{useState,useEffect} from "react"
-// arshadha - Added Alert and ToastAndroid imports for edit/delete functionality
-import { View,Text,Image,TouchableOpacity,FlatList,StatusBar,TextInput,Button,Alert,ToastAndroid} from "react-native"
+// arshadha - Added Alert import for delete functionality
+import { View,Text,Image,TouchableOpacity,FlatList,StatusBar,TextInput,Button,Alert} from "react-native"
 import { ActivityCard } from "../components/ActivityCard"
 import Header from "../components/Header"
 import { getCurrentTier,getNextTier,getProgressToNextTier } from "../components/TierSystem"
@@ -21,27 +21,35 @@ export default function Home({navigation}){
     const nextTier = getNextTier(totalPoints)
     const  progressToNextTier= getProgressToNextTier(totalPoints)
 
+    // arshadha - Moved fetchData outside useEffect so it can be used in delete function
+    const fetchData = async () => {
+        try {
+            console.log("Attempting to connect to Render...");
+            const data = await getActivities()
+            console.log("Success! Data received:", data);
+            
+            // arshadha - Added safety check for API response
+            if (data && Array.isArray(data)) {
+                setData(data);
+                originalData = data;
+            } else {
+                console.warn("API returned invalid data, using empty array");
+                setData([]);
+                originalData = [];
+            }
+        } catch (error) {
+            console.error("Fetch error:", error.message);
+            // arshadha - Set empty array on error to prevent crashes
+            setData([]);
+            originalData = [];
+        }
+    };
+
     // Arshadha
     useEffect(() => {
         console.log("home mounted");
-        const fetchData = async () => {
-            try {
-                console.log("Attempting to connect to Render...");
-                const data = await getActivities()
-                console.log("Success! Data received:", data);
-                setData(data);
-                originalData = data;
-            } catch (error) {
-                console.error("Fetch error:", error.message);
-            }
-        };
         fetchData();
         calculateTotalPoints();
-
-        // arshadha - Added useEffect for real-time search filtering
-        useEffect(() => {
-            filterItem(searchQuery);
-        }, [searchQuery]);
 
         const unsubscribe = navigation.addListener('focus', () => {
             console.log("home focused - refreshing data");
@@ -52,40 +60,49 @@ export default function Home({navigation}){
         return unsubscribe;
       }, [navigation]);
 
-    const renderItem=({item,index})=>{
-        return (
-            // Miguel
-            <TouchableOpacity onPress={
-                ()=>{
-                    navigation.navigate("Edit",{id:item.id,name:item.name,category:item.category,points:item.points})
-                }
-            }>
-                
-                <ActivityCard activity={item} onDelete={
-                    ()=> {
-                            Alert.alert(`Are you sure you want to delete "${item.name}"?`, '', [
-                                {
-                                    text: 'Yes', onPress: () => {
-                                        deleteActivity(item.id)
-                                        .then(res => {
-                                            return res.json()
-                                        })
-                                        .then((JSON) => {
-                                            ToastAndroid.show(JSON.message, ToastAndroid.SHORT);
-                                            navigation.navigate('Home');
-                                        })
-                                    }
-                                },
-                                {text: 'No'}
-                            ])
-                        }
-                } onEdit={
-                    ()=>{
-                    navigation.navigate("Edit",{activity:item})
-                }
-                }  />
+      // Update search when searchQuery changes
+      // arshadha - Added useEffect for real-time search filtering
+      useEffect(() => {
+        filterItem(searchQuery);
+      }, [searchQuery]);
 
-            </TouchableOpacity>
+    const renderItem=({item,index})=>{
+        // arshadha - Added safety check to prevent undefined errors
+        if (!item || !item.name) {
+            return null; // Skip rendering if item is invalid
+        }
+        
+        return (
+            <ActivityCard 
+                activity={item} 
+                onDelete={() => {
+                    Alert.alert(
+                        `Are you sure you want to delete "${item.name}"?`, 
+                        '', 
+                        [
+                            {
+                                text: 'Yes', 
+                                onPress: async () => {
+                                    try {
+                                        const result = await deleteActivity(item.id);
+                                        Alert.alert('Success', `Activity "${item.name}" deleted successfully`);
+                                        // Refresh data
+                                        fetchData();
+                                        calculateTotalPoints();
+                                    } catch (error) {
+                                        console.error('Delete error:', error);
+                                        Alert.alert('Error', 'Could not delete activity');
+                                    }
+                                }
+                            },
+                            {text: 'No'}
+                        ]
+                    );
+                }} 
+                onEdit={() => {
+                    navigation.navigate("Edit",{activity:item});
+                }}
+            />
         )
     }
 

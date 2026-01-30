@@ -1,4 +1,4 @@
-const API_URL = "https://c346-ca2-web.onrender.com"
+const API_URL = "https://c346ca2myowntestserver.onrender.com"
 
 export async function getActivities() {
     const res = await fetch(`${API_URL}/allactivities`);
@@ -6,26 +6,32 @@ export async function getActivities() {
     return res.json();
 }
 
-export function addActivity(activity) {
-    return fetch(`${API_URL}/addactivity`, {
+export async function addActivity(activity) {
+    const res = await fetch(`${API_URL}/addactivity`, {
         method: "POST",
         headers: {"Content-Type": "application/json",},
         body: JSON.stringify(activity),
     });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
 }
 
-export function updateActivity(id, activity) {
-    return fetch(`${API_URL}/updateactivity/${id}`, {
+export async function updateActivity(id, activity) {
+    const res = await fetch(`${API_URL}/updateactivity/${id}`, {
         method: "PUT",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify(activity),
     });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
 }
 
-export function deleteActivity(id) {
-    return fetch(`${API_URL}/deleteactivity/${id}`, {
+export async function deleteActivity(id) {
+    const res = await fetch(`${API_URL}/deleteactivity/${id}`, {
         method: "DELETE",
     });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
 }
 
 export async function allPoints() {

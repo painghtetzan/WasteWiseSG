@@ -8,6 +8,7 @@ import { styles } from '../styles';
 const categoryEmojis = {
   'Plastic': '🥤', 'Paper': '📄', 'Food Waste': '🍎',
   'E-Waste': '📱', 'Reuse': '♻️', 'Repair': '🔧',
+  'Glass': '🍸', 'Metal': '⚒️', 'Fabric': '🧵',
 };
 
 export default function InsightsScreen({navigation,route }) {

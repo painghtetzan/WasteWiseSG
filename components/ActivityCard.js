@@ -20,6 +20,11 @@ const categoryColors = {
 };
 
 export function ActivityCard({ activity, onEdit, onDelete }) {
+  // arshadha - Added safety check to prevent undefined errors
+  if (!activity || !activity.name) {
+    return null; // Skip rendering if activity is invalid
+  }
+  
   const emoji = categoryEmojis[activity.category];
   const colors = categoryColors[activity.category];
 

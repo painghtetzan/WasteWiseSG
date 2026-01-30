@@ -27,9 +27,6 @@ export default function Add({ navigation, route }) {
     const [category, setCategory] = useState('Plastic');
     const [notes, setNotes] = useState('');
 
-    // Get refreshActivities from route params or navigation state
-    const refreshActivities = route.params?.refreshActivities || navigation.getState()?.refreshActivities;
-
     const handleSubmit = async () => {
         if (!name.trim()) {
             Alert.alert('Error', 'Please enter an activity name');
@@ -42,20 +39,20 @@ export default function Add({ navigation, route }) {
                 category,
                 points: CATEGORY_POINTS[category],
                 date: new Date().toISOString().split('T')[0],
-                notes: notes.trim() || undefined,
+                notes: notes.trim() || null,
             };
 
-            await addActivity(activityData);
+            // arshadha - Added debugging to see what data is being sent
+            console.log("Sending activity data:", activityData);
 
-            // Call refreshActivities if it exists
-            if (refreshActivities) {
-                await refreshActivities();
-            }
+            const result = await addActivity(activityData);
+            console.log("Add result:", result);
 
+            Alert.alert('Success', `Activity "${name}" added successfully`);
             navigation.goBack();
         } catch (error) {
             console.error('Add error:', error);
-            Alert.alert('Error', 'Could not save activity');
+            Alert.alert('Error', `Could not save activity: ${error.message}`);
         }
     };
 
