@@ -1,5 +1,4 @@
 import React,{useState,useEffect} from "react"
-// arshadha - Added Alert import for delete functionality
 import { View,Text,Image,TouchableOpacity,FlatList,StatusBar,TextInput,Button,Alert} from "react-native"
 import { ActivityCard } from "../components/ActivityCard"
 import Header from "../components/Header"
@@ -14,7 +13,6 @@ export default function Home({navigation}){
 
     const url = 'https://c346-ca2-web.onrender.com/allactivities'
     const [data,setData] = useState([])
-    // arshadha - Added search state for functional search bar
     const [searchQuery, setSearchQuery] = useState('')
     const [totalPoints, setTotalPoints] = useState(0)
     const currentTier= getCurrentTier(totalPoints)
@@ -60,8 +58,6 @@ export default function Home({navigation}){
         return unsubscribe;
       }, [navigation]);
 
-      // Update search when searchQuery changes
-      // arshadha - Added useEffect for real-time search filtering
       useEffect(() => {
         filterItem(searchQuery);
       }, [searchQuery]);
@@ -107,7 +103,6 @@ export default function Home({navigation}){
     }
 
     const filterItem=(text)=>{
-        // arshadha - Fixed search functionality with proper state management
         setSearchQuery(text);
         if(text!='') {
             let myFilteredData = originalData.filter((item) =>
@@ -133,7 +128,6 @@ export default function Home({navigation}){
     };
 
     const navigateInSight=()=>{
-        // arshadha - Fixed navigation path from "/InsightScreen" to "InsightScreen"
         navigation.navigate("InsightScreen",{activities:data})
     }
 
@@ -147,7 +141,6 @@ export default function Home({navigation}){
                     nextTier={nextTier} 
                     progress={progressToNextTier} 
                     onInsightsClick={navigateInSight}
-                    // arshadha - Added search functionality props
                     searchQuery={searchQuery}
                     setSearchQuery={setSearchQuery}
                 />
