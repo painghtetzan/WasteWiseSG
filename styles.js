@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native';
 
-// arshadha - Added headerButtons style for button layout
 export const styles = StyleSheet.create({
 
   header: {
@@ -160,7 +159,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 12, // replaces gap
+    marginRight: 12, 
   },
 
   icon: {
@@ -205,7 +204,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 4,
-    marginRight: 8, // replaces gap
+    marginRight: 8, 
   },
 
   date: {
@@ -230,7 +229,7 @@ export const styles = StyleSheet.create({
     color: '#dc2626',
   },
 
-  // Add these to your StyleSheet.create in styles.js
+
   insightsContainer: {
     flex: 1,
     backgroundColor: '#f9fbf9',
@@ -482,7 +481,7 @@ export const styles = StyleSheet.create({
 
   //Edit
 
-  // Edit Screen Styles
+
   editContainer: {
     flex: 1,
     backgroundColor: '#fff',
@@ -584,7 +583,7 @@ export const styles = StyleSheet.create({
   },
   editFooter: {
     marginTop: 10,
-    gap: 12, // React Native supports gap in newer versions!
+    gap: 12, 
   },
   editSaveButton: {
     backgroundColor: '#2d6a4f',
