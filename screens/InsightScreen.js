@@ -1,5 +1,4 @@
 import React from 'react';
-// arshadha - Fixed back button navigation issue
 import { View, Text, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
 import { ArrowLeft, Trophy, Award, Target } from 'lucide-react-native';
 import { getCurrentTier, TIERS} from '../components/TierSystem'
@@ -23,7 +22,6 @@ export default function InsightsScreen({navigation,route }) {
   const sortedCategories = Object.entries(categoryData).sort((a, b) => b[1] - a[1]);
 
   const onBack=()=>{
-    // arshadha - Fixed navigation from onBack() to goBack()
     navigation.goBack()
   }
 
