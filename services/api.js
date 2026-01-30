@@ -1,4 +1,4 @@
-const API_URL = "https://c346ca2myowntestserver.onrender.com"
+const API_URL = "https://c346-ca2-web.onrender.com"
 
 export async function getActivities() {
     const res = await fetch(`${API_URL}/allactivities`);
