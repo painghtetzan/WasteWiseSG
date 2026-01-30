@@ -1,4 +1,4 @@
-const API_URL = process.env.REACT_APP_API_URL || "";
+const API_URL = "https://c346-ca2-web.onrender.com"
 
 export async function getActivities() {
     const res = await fetch(`${API_URL}/allactivities`);
@@ -26,4 +26,10 @@ export function deleteActivity(id) {
     return fetch(`${API_URL}/deleteactivity/${id}`, {
         method: "DELETE",
     });
+}
+
+export async function allPoints() {
+    const res = await fetch(`${API_URL}/allpoints`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
 }

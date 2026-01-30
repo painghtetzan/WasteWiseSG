@@ -1,24 +1,15 @@
 import React,{useState,useEffect} from "react"
 // arshadha - Added Alert and ToastAndroid imports for edit/delete functionality
-import { View,Text,Image,TouchableOpacity,FlatList,StatusBar,TextInput, Button, Alert, ToastAndroid } from "react-native"
+import { View,Text,Image,TouchableOpacity,FlatList,StatusBar,TextInput,Button,Alert,ToastAndroid} from "react-native"
 import { ActivityCard } from "../components/ActivityCard"
 import Header from "../components/Header"
 import { getCurrentTier,getNextTier,getProgressToNextTier } from "../components/TierSystem"
+import { getActivities, deleteActivity, allPoints } from "../services/api";
 // arshadha - Added Plus icon from lucide-react-native for Add button
 import { Plus } from 'lucide-react-native';
 
 let originalData = []
-let testdata = [
-    {
-        "id": 1,
-        "name": "test",
-        "category": "Plastic",
-        "points": 10,
-        "date": "2025-01-29T00:00:00.000Z",
-        "notes": null,
-        "created_at": "2026-01-29T14:30:43.000Z"
-    }
-]
+
 export default function Home({navigation}){
 
     const url = 'https://c346-ca2-web.onrender.com/allactivities'
@@ -33,51 +24,32 @@ export default function Home({navigation}){
     // Arshadha
     useEffect(() => {
         console.log("home mounted");
-
-        
         const fetchData = async () => {
-          try {
-            console.log("Attempting to connect to Render...");
-            const response = await fetch('https://c346-ca2-web.onrender.com/allactivities', {
-              method: 'GET',
-              headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-              },
-            });
-
-            const myJson = await response.json();
-            console.log("Success! Data received:", myJson);
-            setData(myJson);
-            originalData = myJson; 
-          } catch (error) {
-            console.error("Fetch error:", error.message);
-          }
+            try {
+                console.log("Attempting to connect to Render...");
+                const data = await getActivities()
+                console.log("Success! Data received:", data);
+                setData(data);
+                originalData = data;
+            } catch (error) {
+                console.error("Fetch error:", error.message);
+            }
         };
-
-        
-        calculateTotalPoints();
         fetchData();
+        calculateTotalPoints();
 
-        
+        // arshadha - Added useEffect for real-time search filtering
+        useEffect(() => {
+            filterItem(searchQuery);
+        }, [searchQuery]);
+
         const unsubscribe = navigation.addListener('focus', () => {
-          console.log("home focused - refreshing data");
-          fetchData();
-          calculateTotalPoints();
+            console.log("home focused - refreshing data");
+            fetchData();
+            calculateTotalPoints();
         });
 
-        
-        return unsubscribe;
-      }, [navigation]);
-
-      // Update search when searchQuery changes
-      // arshadha - Added useEffect for real-time search filtering
-      useEffect(() => {
-        filterItem(searchQuery);
-      }, [searchQuery]);
-
     const renderItem=({item,index})=>{
-        return (
             // Miguel
             <TouchableOpacity onPress={
                 ()=>{
@@ -90,18 +62,14 @@ export default function Home({navigation}){
                             Alert.alert(`Are you sure you want to delete "${item.name}"?`, '', [
                                 {
                                     text: 'Yes', onPress: () => {
-                                        fetch(`https://c346-ca2-web.onrender.com/deleteactivity/${item.id}`,
-                                            {
-                                                method: 'DELETE',
-                                            }
-                                        )
-                                            .then(res => {
-                                                return res.json()
-                                            })
-                                            .then((JSON) => {
-                                                ToastAndroid.show(JSON.message, ToastAndroid.SHORT);
-                                                navigation.navigate('Home');
-                                            })
+                                        deleteActivity()
+                                        .then(res => {
+                                            return res.json()
+                                        })
+                                        .then((JSON) => {
+                                            ToastAndroid.show(JSON.message, ToastAndroid.SHORT);
+                                            navigation.navigate('Home');
+                                        })
                                     }
                                 },
                                 {text: 'No'}
@@ -131,30 +99,22 @@ export default function Home({navigation}){
 
     // Ka Seng
     const calculateTotalPoints = async () => {
-    try {
-        const response = await fetch('https://c346-ca2-web.onrender.com/allpoints');
-        
-        if (!response.ok) {
-            throw new Error(`Server status: ${response.status}`);
-        }
+        try {
+            const data = await allPoints()
+            console.log('Total points received:', data);
 
-        const myJson = await response.json();
-        console.log('Total points received:', myJson);
-
-        if (myJson && myJson.length > 0) {
-            setTotalPoints(myJson[0].points);
+            if (data && data.length > 0) {
+                setTotalPoints(data[0].points);
+            }
+        } catch (error) {
+            console.error("NETWORK ERROR DETECTED:", error.message);
         }
-    } catch (error) {
-        
-        console.error("NETWORK ERROR DETECTED:", error.message);
+    };
+
+    const navigateInSight=()=>{
+        // arshadha - Fixed navigation path from "/InsightScreen" to "InsightScreen"
+        navigation.navigate("InsightScreen",{activities:data})
     }
-};
-        const navigateInSight=()=>{
-            // arshadha - Fixed navigation path from "/InsightScreen" to "InsightScreen"
-            navigation.navigate("InsightScreen",{activities:data})
-        }
-        
-        
 
     return (
         <>
@@ -166,7 +126,7 @@ export default function Home({navigation}){
                     nextTier={nextTier} 
                     progress={progressToNextTier} 
                     onInsightsClick={navigateInSight}
-                    // arshadha - Removed onAddClick and onAdd props since Add button moved to bottom
+                    // arshadha - Added search functionality props
                     searchQuery={searchQuery}
                     setSearchQuery={setSearchQuery}
                 />
