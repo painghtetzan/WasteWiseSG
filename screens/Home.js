@@ -49,7 +49,11 @@ export default function Home({navigation}){
             calculateTotalPoints();
         });
 
+        return unsubscribe;
+      }, [navigation]);
+
     const renderItem=({item,index})=>{
+        return (
             // Miguel
             <TouchableOpacity onPress={
                 ()=>{
@@ -62,7 +66,7 @@ export default function Home({navigation}){
                             Alert.alert(`Are you sure you want to delete "${item.name}"?`, '', [
                                 {
                                     text: 'Yes', onPress: () => {
-                                        deleteActivity()
+                                        deleteActivity(item.id)
                                         .then(res => {
                                             return res.json()
                                         })
