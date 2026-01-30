@@ -9,8 +9,8 @@ import {
   Alert 
 } from 'react-native';
 import { ArrowLeft } from 'lucide-react-native';
-import { CATEGORY_POINTS } from './components/TierSystem';
-import { styles } from './styles'; // Using your centralized styles
+import { CATEGORY_POINTS } from '../components/TierSystem';
+import { styles } from '../styles'; // Using your centralized styles
 
 const categories = ['Plastic', 'Paper', 'Food Waste', 'E-Waste', 'Reuse', 'Repair'];
 
@@ -23,13 +23,13 @@ const categoryEmojis = {
   'Repair': '🔧',
 };
 
-export default function AddActivityScreen({ onSave, onBack }) {
+export default function AddActivityScreen({ onSave }) {
   const [name, setName] = useState('');
   const [category, setCategory] = useState('Plastic');
   const [notes, setNotes] = useState('');
 
   const onBack=()=>{
-        navigation.navigate('/Home')
+        Navigation.onBack()
                     }   
 
   const handleSubmit = () => {

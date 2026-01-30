@@ -1,8 +1,9 @@
 import React,{useState,useEffect} from "react"
 import { View,Text,Image,TouchableOpacity,FlatList,StatusBar,TextInput, Button } from "react-native"
-import { ActivityCard } from "./components/ActivityCard"
-import Header from "./components/Header"
-import { getCurrentTier,getNextTier,getNextTier,getProgressToNextTier } from "./components/TierSystem"
+import { ActivityCard } from "../components/ActivityCard"
+import Header from "../components/Header"
+import { getCurrentTier,getNextTier,getProgressToNextTier } from "../components/TierSystem"
+
 let originalData = []
 let testdata = [
     {
@@ -20,58 +21,49 @@ export default function Home({navigation}){
     const url = 'https://c346-ca2-web.onrender.com/allactivities'
     const [data,setData] = useState([])
     const [totalPoints, setTotalPoints] = useState(0)
-    const [currentTier,setCurrentTier] = getCurrentTier()
-    const [nextTier,setNextTier] = getNextTier()
-    const  [progressToNextTier,setProgressToNextTier] = getProgressToNextTier()
+    const currentTier= getCurrentTier(totalPoints)
+    const nextTier = getNextTier(totalPoints)
+    const  progressToNextTier= getProgressToNextTier(totalPoints)
 
     // Arshadha
     useEffect(() => {
-        console.log("home mounted")
-        calculateTotalPoints()
+    console.log("home mounted");
 
-
-        
-        const unsubscribe = navigation.addListener('focus', () => {
-            fetch(url
-            ).then((response)=>{
-                console.log("home focused")
-                return response.json()
-                
-            }).then((myJson)=>{
-                setData(myJson)
-                originalData = myJson
-            })
-            //Ka Seng
-            
-        });
-      
-        
-        
-        return unsubscribe;
-    }, [navigation]);
-
-      const fetchData = async () => {
-    try {
+    
+    const fetchData = async () => {
+      try {
         console.log("Attempting to connect to Render...");
         const response = await fetch('https://c346-ca2-web.onrender.com/allactivities', {
-            method: 'GET',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-            },
+          method: 'GET',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
         });
 
         const myJson = await response.json();
         console.log("Success! Data received:", myJson);
         setData(myJson);
-    } catch (error) {
-        
-        console.log("Detailed Error Object:", JSON.stringify(error, null, 2));
-        console.error("The Message:", error.message);
-    }
-};
+        originalData = myJson; 
+      } catch (error) {
+        console.error("Fetch error:", error.message);
+      }
+    };
 
-fetchData()
+    
+    calculateTotalPoints();
+    fetchData();
+
+    
+    const unsubscribe = navigation.addListener('focus', () => {
+      console.log("home focused - refreshing data");
+      fetchData();
+      calculateTotalPoints();
+    });
+
+    
+    return unsubscribe;
+  }, [navigation]);
 
     const renderItem=({item,index})=>{
         return (

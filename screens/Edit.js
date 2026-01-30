@@ -9,8 +9,8 @@ import {
   Alert 
 } from 'react-native';
 import { ArrowLeft, Trash2 } from 'lucide-react-native';
-import { CATEGORY_POINTS } from './components/TierSystem';
-import { styles } from './styles'; 
+import { CATEGORY_POINTS } from '../components/TierSystem';
+import { styles } from '../styles'; 
 
 const categories = ['Plastic', 'Paper', 'Food Waste', 'E-Waste', 'Reuse', 'Repair'];
 
@@ -19,7 +19,7 @@ const categoryEmojis = {
   'E-Waste': '📱', 'Reuse': '♻️', 'Repair': '🔧',
 };
 
-export default function EditActivityScreen({ activity, onUpdate, onDelete, onBack }) {
+export default function EditActivityScreen({ activity, onUpdate, onDelete,navigation }) {
   const [name, setName] = useState(activity.name);
   const [category, setCategory] = useState(activity.category);
   const [notes, setNotes] = useState(activity.notes || '');
@@ -37,7 +37,9 @@ export default function EditActivityScreen({ activity, onUpdate, onDelete, onBac
       notes: notes.trim() || undefined,
     });
   };
-
+  const onBack=()=>{
+    navigation.onBack()
+  }
   const handleDelete = () => {
     Alert.alert(
       'Delete Activity',

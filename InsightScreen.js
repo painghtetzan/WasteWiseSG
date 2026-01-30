@@ -21,7 +21,7 @@ export default function InsightsScreen({navigation,route }) {
   const sortedCategories = Object.entries(categoryData).sort((a, b) => b[1] - a[1]);
 
   const onBack=()=>{
-    navigation.navigate('/Home')
+    navigation.onBack()
   }
 
   return (
