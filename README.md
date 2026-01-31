@@ -63,6 +63,9 @@ The screenshots below showcase the key screens of the mobile application.
 ![Delete Activity Confirmation](./screenshots/Delete%20Activity.jpeg)  
 *Delete Activity Confirmation*
 
+![Search Filter Functionality](./screenshots/Search%20Filter%20Functionality.jpeg)
+*Search Filter Functionality*
+
 ---
 
 ## Video walkthrough of the app
