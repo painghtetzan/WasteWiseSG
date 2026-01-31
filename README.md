@@ -71,7 +71,8 @@ The screenshots below showcase the key screens of the mobile application.
 ## Video walkthrough of the app
 
 A short video demonstrating the features and flow of the application:  
-https://www.youtube.com/watch?v=somevideoplaceholder
+![WasteWise App Demonstration](./screenshots/WasteWise%20App%20Demonstration.mp4)
+*WasteWise App Demonstration*
 
 ---
 
