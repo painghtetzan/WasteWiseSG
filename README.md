@@ -71,7 +71,7 @@ As this is a team project, each member’s role and contributions are documented
 |-----------|------|------------------|
 | Student A | Frontend Developer | UI design, layout, screen navigation |
 | Ka Seng   | Backend Developer | API routes, database integration |
-| Student C | Project Manager | Planning, coordination, documentation |
+| Arshadha | Frontend Developer | Planning App structure, Design Ideation, Form creation for Add |
 | Student D | Project Manager | Planning, coordination, documentation |
 
 ---
