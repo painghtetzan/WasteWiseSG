@@ -26,18 +26,18 @@ It tracks the user's activities and allocates points for them,
 This app communicates with a backend web service using HTTP requests.  
 The table below documents the available API routes used by the mobile application.
 
-Web Service Primary URL: 
+Web Service Primary URL: https://c346-ca2-web.onrender.com
 
 Web Service Repository URL : https://github.com/AY2025-S2-C346/c346-003-ca2mobileapp-c346-003_team2_mobileapp.git
 ### API Routes Documentation
 
 | Route | HTTP Method | Description | Request Body / Parameters |
-|------|------------|-------------|----------------------------|
-| `/addactivity/:id` | POST | Adds an item | None |
-| `/allactivities` | GET | Retrieves all items | None |
-| `/allpoints` | GET | Retrieves all items | None |
-| `/updateactivity/:id` | PUT | Updates an existing item | URL param + JSON body |
-| `/deleteactivity/:id` | DELETE | Deletes an item | URL param |
+|------|------------|-------------|---------------------------|
+| `/addactivity/:id` | POST | Adds an item | JSON body                 |
+| `/allactivities` | GET | Retrieves all items | None                      |
+| `/allpoints` | GET | Retrieves all items | None                      |
+| `/updateactivity/:id` | PUT | Updates an existing item | URL param + JSON body     |
+| `/deleteactivity/:id` | DELETE | Deletes an item | URL param                 |
 
 ---
 
@@ -67,10 +67,10 @@ https://www.youtube.com/watch?v=somevideoplaceholder
 
 As this is a team project, each member’s role and contributions are documented below.
 
-| Name | Role | Responsibilities |
-|------|------|------------------|
+| Name      | Role | Responsibilities |
+|-----------|------|------------------|
 | Student A | Frontend Developer | UI design, layout, screen navigation |
-| Student B | Backend Developer | API routes, database integration |
+| Ka Seng   | Backend Developer | API routes, database integration |
 | Student C | Project Manager | Planning, coordination, documentation |
 | Student D | Project Manager | Planning, coordination, documentation |
 
