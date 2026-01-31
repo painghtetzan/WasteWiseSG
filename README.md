@@ -45,14 +45,23 @@ Web Service Repository URL : https://github.com/AY2025-S2-C346/c346-003-ca2mobil
 
 The screenshots below showcase the key screens of the mobile application.
 
-![Login Screen](./docs/placeholder.jpg)  
-*Login Screen*
-
-![Home Screen](./docs/placeholder.jpg)  
+![Homepage](./screenshots/Homepage.jpeg)  
 *Home Screen*
 
-![Add Item Screen](./docs/placeholder.jpg)  
-*Add Item Screen*
+![Insights Screen](./screenshots/Insights%20Screen.jpeg)
+*Insights Screen*
+
+![Insights Screen (Cont.)](./screenshots/Insights%20Screen%20(Cont.).jpeg)
+*Insights Screen (Cont.)*
+
+![Add Activity Screen](./screenshots/Add%20New%20Activity.jpeg)  
+*Add Activity Screen*
+
+![Update Activity Screen](./screenshots/Update%20and%20Delete%20Activity.jpeg)  
+*Update Activity Screen*
+
+![Delete Activity Confirmation](./screenshots/Delete%20Activity.jpeg)  
+*Delete Activity Confirmation*
 
 ---
 
@@ -72,6 +81,6 @@ As this is a team project, each member’s role and contributions are documented
 | Student A | Frontend Developer | UI design, layout, screen navigation |
 | Ka Seng   | Backend Developer | API routes, database integration |
 | Arshadha | Frontend Developer | Planning App structure, Design Ideation, Form creation for Add |
-| Student D | Project Manager | Planning, coordination, documentation |
+| Miguel | Project Manager | Error catching, prototyped Edit & Delete functions, coordination, documentation |
 
 ---
