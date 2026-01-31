@@ -69,7 +69,7 @@ As this is a team project, each member’s role and contributions are documented
 
 | Name      | Role | Responsibilities |
 |-----------|------|------------------|
-| Student A | Frontend Developer | UI design, layout, screen navigation |
+| Paing Htet Zan | Frontend Developer | UI design, Home page and Insight Page, Functions integration |
 | Ka Seng   | Backend Developer | API routes, database integration |
 | Arshadha | Frontend Developer | Planning App structure, Design Ideation, Form creation for Add |
 | Student D | Project Manager | Planning, coordination, documentation |

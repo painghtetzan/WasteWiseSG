@@ -25,7 +25,7 @@ export default function Home({navigation}){
             console.log("Attempting to connect to Render...");
             const data = await getActivities()
             console.log("Success! Data received:", data);
-            
+            calculateTotalPoints();
             // arshadha - Added safety check for API response
             if (data && Array.isArray(data)) {
                 setData(data);
