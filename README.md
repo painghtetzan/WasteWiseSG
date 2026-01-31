@@ -8,7 +8,7 @@ WasteWise allows users to connect to a backend web service to track their effort
 
 This mobile application is developed as part of a team project.  
 It connects to a backend **web service (API)** to retrieve and store data, ensuring that information persists across sessions and devices.
-It tracks the user's activities and allocates points for them, 
+It tracks the user's activities and allocates points for them and stores the information in a database, totaling the user's accumulated points in a page where they can monitor their progress and growth as time goes on.
 
 ---
 
