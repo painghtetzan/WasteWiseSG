@@ -62,6 +62,7 @@ export default function Home({navigation}){
         filterItem(searchQuery);
       }, [searchQuery]);
 
+    
     const renderItem=({item,index})=>{
         // arshadha - Added safety check to prevent undefined errors
         if (!item || !item.name) {
@@ -136,7 +137,7 @@ export default function Home({navigation}){
             <View style={{flex: 1}}>
                 <StatusBar translucent={false} />
                 <Header 
-                    totalPoints={totalPoints} 
+                    activities={originalData}
                     currentTier={currentTier} 
                     nextTier={nextTier} 
                     progress={progressToNextTier} 

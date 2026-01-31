@@ -4,7 +4,7 @@ import { styles } from '../styles';
 import { Search, TrendingUp, Plus } from 'lucide-react-native';
 
 export default function Header({
-  totalPoints,
+  activities,
   currentTier,
   nextTier,
   progress,
@@ -12,6 +12,9 @@ export default function Header({
   searchQuery,
   setSearchQuery,
 }) {
+
+  const totalPoints = activities.reduce((sum, activity) => sum + activity.points, 0);
+  
   return (
     <View style={styles.header}>
       {/* Top row */}
