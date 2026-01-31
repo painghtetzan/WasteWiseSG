@@ -45,33 +45,31 @@ Web Service Repository URL : https://github.com/AY2025-S2-C346/c346-003-ca2mobil
 
 The screenshots below showcase the key screens of the mobile application.
 
-![Homepage](./screenshots/Homepage.jpeg)  
-*Home Screen*
+![Homepage](./assets/Homepage.png)  
+*Home Screen - Shows activities list*
 
-![Insights Screen](./screenshots/Insights%20Screen.jpeg)
-*Insights Screen*
+![Search Filter Functionality](./assets/Searchbar.png)
+*Search Filter - Real-time activity filtering*
 
-![Insights Screen (Cont.)](./screenshots/Insights%20Screen%20(Cont.).jpeg)
-*Insights Screen (Cont.)*
+![Insights Screen](./assets/Insight1.png)
+*Insights Screen - User statistics and achievements*
 
-![Add Activity Screen](./screenshots/Add%20New%20Activity.jpeg)  
-*Add Activity Screen*
+![Insights Screen (Cont.)](./assets/Insight2.png)  
+*Insights Screen (Cont.) - Detailed progress and milestones*
 
-![Update Activity Screen](./screenshots/Update%20and%20Delete%20Activity.jpeg)  
-*Update Activity Screen*
+![Add Activity Screen](./assets/Addform.png)  
+*Add Activity Screen - Creating new activities*
 
-![Delete Activity Confirmation](./screenshots/Delete%20Activity.jpeg)  
-*Delete Activity Confirmation*
-
-![Search Filter Functionality](./screenshots/Search%20Filter%20Functionality.jpeg)
-*Search Filter Functionality*
+![Delete Activity Confirmation](./assets/Editform.png)  
+*Edit/Delete Activity Screen - Modifying or removing activities*
 
 ---
 
 ## Video walkthrough of the app
 
-A short video demonstrating the features and flow of the application:  
-https://www.youtube.com/watch?v=somevideoplaceholder
+A screen recording demonstrating the features and flow of the application:  
+
+[Watch the demo video](./assets/Recordingofapp.mp4)
 
 ---
 
