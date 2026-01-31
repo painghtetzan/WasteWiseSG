@@ -81,6 +81,6 @@ As this is a team project, each member’s role and contributions are documented
 | Student A | Frontend Developer | UI design, layout, screen navigation |
 | Ka Seng   | Backend Developer | API routes, database integration |
 | Arshadha | Frontend Developer | Planning App structure, Design Ideation, Form creation for Add |
-| Miguel | Project Manager | Error catching, prototyped Edit & Delete functions, coordination, documentation |
+| Miguel | Project Manager | Error catching, coordination, documentation |
 
 ---
