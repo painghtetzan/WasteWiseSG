@@ -19,13 +19,19 @@ export default function Home({navigation}){
     const nextTier = getNextTier(totalPoints)
     const  progressToNextTier= getProgressToNextTier(totalPoints)
 
+    // Calculate points from activities (like Header does)
+    const calculatePointsFromActivities = (activities) => {
+        if (!activities || !Array.isArray(activities)) return 0;
+        return activities.reduce((sum, activity) => sum + (activity.points || 0), 0);
+    };
+
     // arshadha - Moved fetchData outside useEffect so it can be used in delete function
     const fetchData = async () => {
         try {
             console.log("Attempting to connect to Render...");
             const data = await getActivities()
             console.log("Success! Data received:", data);
-            calculateTotalPoints();
+            
             // arshadha - Added safety check for API response
             if (data && Array.isArray(data)) {
                 setData(data);
@@ -40,6 +46,13 @@ export default function Home({navigation}){
             // arshadha - Set empty array on error to prevent crashes
             setData([]);
             originalData = [];
+            
+            // Show user-friendly error message
+            Alert.alert(
+                'Connection Error', 
+                'Cannot connect to the server. Please check your internet connection and try again in a few minutes.',
+                [{ text: 'OK' }]
+            );
         }
     };
 
@@ -47,12 +60,10 @@ export default function Home({navigation}){
     useEffect(() => {
         console.log("home mounted");
         fetchData();
-        calculateTotalPoints();
 
         const unsubscribe = navigation.addListener('focus', () => {
             console.log("home focused - refreshing data");
             fetchData();
-            calculateTotalPoints();
         });
 
         return unsubscribe;
@@ -85,7 +96,6 @@ export default function Home({navigation}){
                                         Alert.alert('Success', `Activity "${item.name}" deleted successfully`);
                                         // Refresh data
                                         fetchData();
-                                        calculateTotalPoints();
                                     } catch (error) {
                                         console.error('Delete error:', error);
                                         Alert.alert('Error', 'Could not delete activity');
@@ -114,20 +124,6 @@ export default function Home({navigation}){
         }
     }
 
-    // Ka Seng
-    const calculateTotalPoints = async () => {
-        try {
-            const data = await allPoints()
-            console.log('Total points received:', data);
-
-            if (data && data.length > 0) {
-                setTotalPoints(data[0].points);
-            }
-        } catch (error) {
-            console.error("NETWORK ERROR DETECTED:", error.message);
-        }
-    };
-
     const navigateInSight=()=>{
         navigation.navigate("InsightScreen",{activities:data})
     }
@@ -138,9 +134,9 @@ export default function Home({navigation}){
                 <StatusBar translucent={false} />
                 <Header 
                     activities={originalData}
-                    currentTier={currentTier} 
-                    nextTier={nextTier} 
-                    progress={progressToNextTier} 
+                    currentTier={getCurrentTier(calculatePointsFromActivities(originalData))} 
+                    nextTier={getNextTier(calculatePointsFromActivities(originalData))} 
+                    progress={getProgressToNextTier(calculatePointsFromActivities(originalData))} 
                     onInsightsClick={navigateInSight}
                     searchQuery={searchQuery}
                     setSearchQuery={setSearchQuery}
